@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Estoque do Freezer</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+    h1 { color: #333; }
+    table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+    th { background-color: #eee; }
+    input[type="number"] { width: 60px; padding: 5px; }
+    button { padding: 10px 20px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <h1>Gerenciador Rápido do Freezer</h1>
+
+  <form id="estoqueForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Marca</th>
+          <th>Ideal</th>
+          <th>Atual</th>
+          <th>Faltam</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaEstoque">
+        <!-- Linhas serão geradas dinamicamente -->
+      </tbody>
+    </table>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <script>
+    const estoqueIdeal = {
+      "Heineken": 10,
+      "Heineken 0": 10,
+      "cerveja sol": 5,
+      "up7": 6,
+      "up7" : 6,
+      "Soda Water": 12,
+      "Peroni": 6,
+      "Pink Grapefruit Soda": 12,
+      "Tonic Water Yellow": 12,
+      "pellegrino": 6,
+      "Coca": 12,
+      "Coca 0": 12,
+      "Ginger Beer": 12,
+      "Ginger Ale": 12,
+      "Cherry Soda": 12,
+      "Elder Flower": 12,
+      "Tonic Water Blue": 12,
+
+    };
+
+    const tabela = document.getElementById("tabelaEstoque");
+
+    // Gerar linhas com inputs
+    for (let marca in estoqueIdeal) {
+      const ideal = estoqueIdeal[marca];
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${marca}</td>
+        <td>${ideal}</td>
+        <td><input type="number" min="0" id="atual-${marca}" /></td>
+        <td id="faltam-${marca}">-</td>
+      `;
+
+      tabela.appendChild(row);
+    }
+
+    document.getElementById("estoqueForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      for (let marca in estoqueIdeal) {
+        const ideal = estoqueIdeal[marca];
+        const atualInput = document.getElementById(`atual-${marca}`);
+        const atual = parseInt(atualInput.value) || 0;
+        const faltam = Math.max(ideal - atual, 0);
+
+        document.getElementById(`faltam-${marca}`).innerText = faltam;
+      }
+    });
+  </script>
+
+</body>
+</html>
